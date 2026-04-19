@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { rateLimitLogin } from "@/lib/rate-limit";
+import { rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -25,7 +25,7 @@ function getIp(req: Request) {
 export async function POST(req: Request) {
   try {
     const ip = getIp(req);
-    await rateLimitLogin(req as any, ip);
+    await rateLimit("contact", ip);
 
     const body = await req.json();
     const parsed = ContactSchema.safeParse(body);
@@ -61,8 +61,12 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (e: any) {
-    const msg = e?.message ?? "Error servidor";
-    const status = /rate|limit|429|too many/i.test(msg) ? 429 : 500;
-    return NextResponse.json({ ok: false, error: msg }, { status });
+    const msg = e?.message ?? "";
+    const isRateLimit = /rate|limit|429|too many/i.test(msg);
+    console.error("[contact] error:", msg);
+    return NextResponse.json(
+      { ok: false, error: isRateLimit ? "Demasiados intentos, probá más tarde" : "Error del servidor" },
+      { status: isRateLimit ? 429 : 500 }
+    );
   }
 }
