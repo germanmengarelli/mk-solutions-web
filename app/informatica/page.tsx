@@ -1,7 +1,14 @@
-import { Hero } from "@/components/sections/hero";
+import type { Metadata } from "next";
+import { Hero, Highlight } from "@/components/sections/hero";
 import { CTABand } from "@/components/sections/cta-band";
 import { Brands } from "@/components/sections/brands";
 import { Reveal } from "@/components/motion/reveal";
+
+export const metadata: Metadata = {
+  title: "Equipamiento informático para empresas",
+  description:
+    "Notebooks, PCs, impresoras, monitores, servidores y storage para empresas. Cotización B2B en Argentina.",
+};
 
 const categorias = [
   {
@@ -31,7 +38,11 @@ export default function InformaticaPage() {
     <>
       <Hero
         eyebrow="Equipamiento Informático"
-        title="Equipos para operar, no para complicarte."
+        title={
+          <>
+            Equipos para operar, <Highlight>no para complicarte.</Highlight>
+          </>
+        }
         subtitle="Notebooks, PCs, impresoras, monitores y servidores con enfoque B2B: selección inteligente, stock disponible y entrega confiable."
         secondaryCtaHref="/ftth"
         secondaryCtaLabel="Ver FTTH"

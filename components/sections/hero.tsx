@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,14 @@ import { Reveal } from "@/components/motion/reveal";
 import { BrandLogo } from "@/components/brand/logo";
 import { site } from "@/lib/site";
 import { Network, Cpu, Shield } from "lucide-react";
+
+export function Highlight({ children }: { children: ReactNode }) {
+  return (
+    <span className="bg-gradient-to-r from-[#00B4D8] to-[#48CAE4] bg-clip-text text-transparent">
+      {children}
+    </span>
+  );
+}
 
 export function Hero({
   eyebrow = "B2B Technology Partner",
@@ -18,7 +27,7 @@ export function Hero({
   secondaryCtaLabel = "Ver vertical FTTH",
 }: {
   eyebrow?: string;
-  title?: string;
+  title?: ReactNode;
   subtitle?: string;
   primaryCtaHref?: string;
   primaryCtaLabel?: string;
@@ -50,15 +59,8 @@ export function Hero({
         <div className="mt-8 grid gap-12 md:grid-cols-2 md:items-center">
           <div className="space-y-8">
             <Reveal delay={0.05}>
-              <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
-                <span className="text-white">Infraestructura </span>
-                <span className="bg-gradient-to-r from-[#00B4D8] to-[#0077B6] bg-clip-text text-transparent">
-                  y tecnología{" "}
-                </span>
-                <span className="text-white">para que tu operación </span>
-                <span className="bg-gradient-to-r from-[#00B4D8] to-[#48CAE4] bg-clip-text text-transparent">
-                  no se detenga.
-                </span>
+              <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl lg:text-7xl">
+                {title}
               </h1>
             </Reveal>
 

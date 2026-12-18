@@ -1,5 +1,6 @@
 export const site = {
   name: "MK Solutions",
+  url: "https://www.mksolutions.com.ar",
   tagline: "Infraestructura de conectividad y tecnología para empresas",
   description:
     "MK Solutions provee equipamiento FTTH y tecnología informática con enfoque B2B: performance, continuidad y entrega rápida.",

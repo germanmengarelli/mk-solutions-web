@@ -1,7 +1,14 @@
-import { Hero } from "@/components/sections/hero";
+import type { Metadata } from "next";
+import { Hero, Highlight } from "@/components/sections/hero";
 import { CTABand } from "@/components/sections/cta-band";
 import { Brands } from "@/components/sections/brands";
 import { Reveal } from "@/components/motion/reveal";
+
+export const metadata: Metadata = {
+  title: "FTTH & Redes",
+  description:
+    "Fibra óptica, ONTs y OLTs GPON, switches, routers y herramental para desplegar y mantener redes FTTH. Cotización B2B en Argentina.",
+};
 
 const categorias = [
   {
@@ -31,7 +38,11 @@ export default function FtthPage() {
     <>
       <Hero
         eyebrow="FTTH & Redes"
-        title="Infraestructura de red lista para escalar."
+        title={
+          <>
+            Infraestructura de red <Highlight>lista para escalar.</Highlight>
+          </>
+        }
         subtitle="Fibra óptica, switching y routing con criterio técnico B2B. Desde la OLT hasta la última milla, todo lo que necesitás para desplegar y mantener tu red."
         secondaryCtaHref="/informatica"
         secondaryCtaLabel="Ver Informática"
@@ -61,7 +72,7 @@ export default function FtthPage() {
       </section>
 
       <Brands />
-      <CTABand />
+      <CTABand secondaryHref="/informatica" secondaryLabel="Ver Informática" />
     </>
   );
 }

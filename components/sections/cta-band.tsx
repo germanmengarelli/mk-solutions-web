@@ -2,7 +2,13 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 
-export function CTABand() {
+export function CTABand({
+  secondaryHref = "/ftth",
+  secondaryLabel = "Ver FTTH",
+}: {
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}) {
   return (
     <section className="relative overflow-hidden bg-[#0A1628]">
       <div className="pointer-events-none absolute inset-0 bg-grid-pattern" />
@@ -40,7 +46,7 @@ export function CTABand() {
                 variant="outline"
                 className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
               >
-                <Link href="/ftth">Ver FTTH</Link>
+                <Link href={secondaryHref}>{secondaryLabel}</Link>
               </Button>
             </div>
           </div>
